@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Google_Sans_Flex, Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import SmoothScrollProvider from "../components/SmoothScrollProvider";
@@ -10,7 +10,11 @@ const poppins = Poppins({
   variable: "--font-poppins",
 });
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const googleSansFlex = Google_Sans_Flex({
+  subsets: ["latin"],
+  variable: "--font-google-sans-flex",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://12valor.vercel.app"),
@@ -119,7 +123,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} ${inter.variable} ${poppins.variable} antialiased bg-background text-foreground`}>
+      <body className={`${googleSansFlex.className} ${googleSansFlex.variable} ${poppins.variable} antialiased bg-background text-foreground`}>
         <SmoothScrollProvider>
           <Navbar />
           {children}

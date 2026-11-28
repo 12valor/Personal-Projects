@@ -1,17 +1,25 @@
 import type { Metadata } from "next";
-import { Google_Sans_Flex, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import SmoothScrollProvider from "../components/SmoothScrollProvider";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const poppins = localFont({
+  src: [
+    { path: "./fonts/poppins-300.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/poppins-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/poppins-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/poppins-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/poppins-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-poppins",
+  display: "swap",
 });
 
-const googleSansFlex = Google_Sans_Flex({
-  subsets: ["latin"],
+const googleSansFlex = localFont({
+  src: "./fonts/google-sans-flex-1-1000.woff2",
+  weight: "1 1000",
+  style: "normal",
   variable: "--font-google-sans-flex",
   display: "swap",
 });

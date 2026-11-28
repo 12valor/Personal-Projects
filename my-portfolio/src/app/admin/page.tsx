@@ -1,9 +1,10 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { MessageSquare, Trash2, Mail, Lock, LogOut, Layers, Cpu } from "lucide-react";
+import { MessageSquare, Trash2, Mail, Lock, LogOut, Layers, Cpu, Monitor } from "lucide-react";
 import { verifyAdminPassword, checkAuth, logout } from "../actions"; 
 import HardwareManager from "./HardwareManager";
+import FeaturedProjectsManager from "./FeaturedProjectsManager";
 
 // --- CONFIGURATION (No API Key needed) ---
 const CLOUDINARY_CLOUD_NAME = "ddjrj0ymx";
@@ -109,7 +110,7 @@ export default function AdminPanel() {
   // --- 2. FETCH DATA ---
   useEffect(() => {
     if (isAuthenticated) {
-      if (activeTab === "list" || activeTab === "graphic-designs" || activeTab === "hardware") fetchProjects();
+      if (activeTab === "list" || activeTab === "graphic-designs" || activeTab === "hardware" || activeTab === "featured") fetchProjects();
       else if (activeTab === "inquiries") fetchInquiries();
       else if (activeTab === "tech-stack") fetchTechStack();
       else if (activeTab === "clients") fetchClients();
@@ -594,6 +595,7 @@ export default function AdminPanel() {
         <div className="flex border-b border-gray-200 mb-8 overflow-x-auto">
           <button onClick={() => { setActiveTab("add"); resetForm(); }} className={`pb-3 px-4 text-sm font-bold transition-colors border-b-2 whitespace-nowrap ${activeTab === "add" ? "border-black text-black" : "border-transparent text-gray-500 hover:text-black"}`}>{editId ? "Editing..." : "Add New"}</button>
           <button onClick={() => setActiveTab("list")} className={`pb-3 px-4 text-sm font-bold transition-colors border-b-2 whitespace-nowrap ${activeTab === "list" ? "border-black text-black" : "border-transparent text-gray-500 hover:text-black"}`}>Edit Projects</button>
+          <button onClick={() => { setActiveTab("featured"); resetForm(); }} className={`pb-3 px-4 text-sm font-bold transition-colors border-b-2 whitespace-nowrap flex items-center gap-1.5 ${activeTab === "featured" ? "border-black text-black" : "border-transparent text-gray-500 hover:text-black"}`}><Monitor className="w-4 h-4" /> Featured Projects</button>
           <button onClick={() => { setActiveTab("hardware"); resetForm(); }} className={`pb-3 px-4 text-sm font-bold transition-colors border-b-2 whitespace-nowrap flex items-center gap-1.5 ${activeTab === "hardware" ? "border-black text-black" : "border-transparent text-gray-500 hover:text-black"}`}><Cpu className="w-4 h-4" /> Hardware Projects</button>
           <button onClick={() => { setActiveTab("graphic-designs"); resetForm(); setFormData((prev) => ({ ...prev, category: "Graphic Design" })); }} className={`pb-3 px-4 text-sm font-bold transition-colors border-b-2 whitespace-nowrap ${activeTab === "graphic-designs" ? "border-black text-black" : "border-transparent text-gray-500 hover:text-black"}`}>Graphic Designs</button>
           <button onClick={() => { setActiveTab("tech-stack"); resetTechForm(); }} className={`pb-3 px-4 text-sm font-bold transition-colors border-b-2 whitespace-nowrap ${activeTab === "tech-stack" ? "border-black text-black" : "border-transparent text-gray-500 hover:text-black"}`}>Tech Stack</button>
@@ -950,6 +952,14 @@ export default function AdminPanel() {
             </div>
           );
         })()}
+
+        {/* --- FEATURED PROJECTS DEDICATED VIEW --- */}
+        {activeTab === "featured" && (
+          <FeaturedProjectsManager
+            projects={projects}
+            uploadFilesClientSide={uploadFilesClientSide}
+          />
+        )}
 
         {/* --- HARDWARE PROJECTS DEDICATED VIEW --- */}
         {activeTab === "hardware" && (

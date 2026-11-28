@@ -64,12 +64,13 @@
   }
 }
 
-/* Removed scroll-behavior to prevent conflict with Lenis */
+/* Removed scroll-behavior to prevent conflict with Lenis; use clip so position: sticky works reliably */
 html {
   position: relative;
   width: 100%;
   min-height: 100%;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 html,
@@ -77,6 +78,7 @@ body {
   width: 100%;
   min-height: 100%;
   overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 300ms ease, color 300ms ease;
 }
 

@@ -111,6 +111,29 @@ export type PortfolioClientRow = {
   updated_at: string | Date | null;
 };
 
+export type FeaturedPreviewMode = "live" | "screenshot";
+
+export type FeaturedProjectRow = {
+  id: number;
+  project_id: number;
+  preview_url: string | null;
+  preview_image_url: string | null;
+  preview_mode: FeaturedPreviewMode;
+  mobile_preview_url?: string | null;
+  mobile_preview_image_url?: string | null;
+  mobile_preview_mode?: FeaturedPreviewMode | null;
+  is_visible: boolean;
+  sort_order: number;
+  created_at: string | Date | null;
+  updated_at: string | Date | null;
+};
+
+export type FeaturedProjectsSettingsRow = {
+  id: number;
+  is_enabled: boolean;
+  updated_at: string | Date | null;
+};
+
 export function getSupabaseServerClient() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;

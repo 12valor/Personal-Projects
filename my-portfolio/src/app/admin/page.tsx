@@ -564,7 +564,7 @@ export default function AdminPanel() {
   // --- RENDER 2: LOGIN ---
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4 font-sans">
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4 font-sans text-gray-950 [&_input::placeholder]:text-gray-600">
         <div className="bg-white p-8 rounded-2xl shadow-xl max-w-sm w-full border border-gray-200">
           <div className="flex justify-center mb-6"><div className="w-12 h-12 bg-black rounded-full flex items-center justify-center text-white"><Lock className="w-6 h-6" /></div></div>
           <h2 className="text-xl font-bold text-center text-gray-900 mb-2">Admin Access</h2>
@@ -580,7 +580,7 @@ export default function AdminPanel() {
 
   // --- RENDER 3: ADMIN PANEL ---
   return (
-    <div className="min-h-screen bg-gray-50 text-foreground font-sans">
+    <div className="min-h-screen bg-gray-50 text-gray-950 font-sans [&_input::placeholder]:text-gray-600 [&_textarea::placeholder]:text-gray-600">
       <header className="bg-white border-b border-gray-200 px-8 py-4 flex justify-between sticky top-0 z-10 shadow-sm">
         <div className="flex items-center gap-3"><div className="w-3 h-3 bg-black rounded-full"></div><h1 className="font-semibold text-lg text-black">Portfolio Admin</h1></div>
         <div className="flex items-center gap-6">
@@ -643,7 +643,7 @@ export default function AdminPanel() {
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase tracking-wider text-gray-700">Display Index</label>
                     <input type="number" min={0} value={formData.display_index} onChange={(e) => setFormData({...formData, display_index: parseInt(e.target.value) || 0})} className="w-full border border-gray-300 rounded px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder="0" />
-                    <p className="text-xs text-gray-400">Lower number = higher priority. Projects with the same index are sorted by newest first.</p>
+                    <p className="text-xs text-gray-600">Lower number = higher priority. Projects with the same index are sorted by newest first.</p>
                   </div>
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase tracking-wider text-gray-700">Project Link / Domain (Optional)</label>
@@ -751,7 +751,7 @@ export default function AdminPanel() {
                   />
                 </div>
                 <div className="flex justify-between items-start mt-1">
-                    <p className="text-xs text-gray-400">* Hold Shift to select multiple images. First image is the cover.</p>
+                    <p className="text-xs text-gray-600">* Hold Shift to select multiple images. First image is the cover.</p>
                     {selectedFiles.length > 0 && <span className="text-xs font-bold text-green-600">{selectedFiles.length} files selected</span>}
                 </div>
                 {uploadStatus && <p className="text-sm text-blue-600 font-medium animate-pulse mt-1">{uploadStatus}</p>}
@@ -1380,7 +1380,7 @@ export default function AdminPanel() {
                       onChange={(e) => setClientFormData({ ...clientFormData, display_index: Number(e.target.value) || 0 })}
                       className="w-full border border-gray-300 rounded px-4 py-3 text-sm text-gray-900 bg-white focus:outline-none focus:border-black"
                     />
-                    <p className="text-xs text-gray-400">Lower numbers appear earlier in the scroll.</p>
+                    <p className="text-xs text-gray-600">Lower numbers appear earlier in the scroll.</p>
                   </div>
 
                   <div className="space-y-2">

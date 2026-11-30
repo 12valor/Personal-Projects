@@ -459,7 +459,7 @@ export default function ProjectShowcase({
                 href={project.project_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide px-3.5 py-1.5 rounded-full border border-sky-300/40 bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/50 transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide px-3.5 py-1.5 rounded-full border border-sky-300/40 bg-sky-50 text-sky-700 hover:bg-sky-100 transition-colors"
               >
                 <span>Live Site</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -487,7 +487,7 @@ export default function ProjectShowcase({
         <section className="pt-8 sm:pt-12 md:pt-16 pb-12 md:pb-16">
           {/* Eyebrow / Metadata Badges */}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs uppercase tracking-[0.16em] text-muted-foreground mb-4">
-            <span className="font-semibold text-sky-600 dark:text-sky-400">
+            <span className="font-semibold text-sky-600">
               {project.category}
             </span>
             {project.year && (
@@ -501,7 +501,7 @@ export default function ProjectShowcase({
             <span aria-hidden="true" className="text-border">
               ·
             </span>
-            <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
+            <span className="inline-flex items-center gap-1 text-emerald-600 font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               {editorial.status}
             </span>
@@ -556,7 +556,7 @@ export default function ProjectShowcase({
           {/* Hero Screenshot Frame (Prominently displayed, NO cropping!) */}
           <div className="mt-10 sm:mt-14">
             {project.preview_video_url ? (
-              <div className="relative w-full rounded-2xl overflow-hidden border border-border/80 bg-black/5 dark:bg-white/5 shadow-xl">
+              <div className="relative w-full rounded-2xl overflow-hidden border border-border/80 bg-black/5 shadow-xl">
                 <video
                   src={optimizeCloudinaryUrl(project.preview_video_url, 1600, "video")}
                   autoPlay
@@ -649,7 +649,7 @@ export default function ProjectShowcase({
                     href={project.project_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 transition-colors"
+                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-sky-600 hover:text-sky-700 transition-colors"
                   >
                     <Globe className="w-3.5 h-3.5 shrink-0" />
                     <span className="truncate">{getHostname(project.project_url)}</span>
@@ -662,7 +662,7 @@ export default function ProjectShowcase({
             {/* Right Narrative Column */}
             <div className="lg:col-span-8 space-y-10">
               <div>
-                <h3 className="text-xs uppercase tracking-[0.16em] font-semibold text-sky-600 dark:text-sky-400 mb-3">
+                <h3 className="text-xs uppercase tracking-[0.16em] font-semibold text-sky-600 mb-3">
                   Overview
                 </h3>
                 <p className="text-base sm:text-lg leading-[1.8] text-foreground/90 max-w-2xl font-normal">
@@ -780,7 +780,7 @@ export default function ProjectShowcase({
                   className="border-t border-border/60 pt-5 space-y-2"
                 >
                   <div className="flex items-baseline gap-3">
-                    <span className="text-xs font-mono font-semibold text-sky-600 dark:text-sky-400">
+                    <span className="text-xs font-mono font-semibold text-sky-600">
                       0{index + 1}
                     </span>
                     <h3 className="text-base sm:text-lg font-semibold text-foreground">
@@ -811,11 +811,11 @@ export default function ProjectShowcase({
                   href={`/work/${previousProject.slug}`}
                   className="group inline-flex flex-col items-start gap-1 text-left"
                 >
-                  <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] font-semibold text-muted-foreground group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] font-semibold text-muted-foreground group-hover:text-sky-600 transition-colors">
                     <ArrowLeft className="w-3 h-3 transition-transform duration-200 group-hover:-translate-x-1" />
                     Previous project
                   </span>
-                  <span className="text-sm md:text-base font-semibold text-foreground group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors line-clamp-1">
+                  <span className="text-sm md:text-base font-semibold text-foreground group-hover:text-sky-600 transition-colors line-clamp-1">
                     {previousProject.title}
                   </span>
                 </Link>
@@ -842,11 +842,11 @@ export default function ProjectShowcase({
                   href={`/work/${nextProject.slug}`}
                   className="group inline-flex flex-col sm:items-end gap-1 sm:text-right"
                 >
-                  <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] font-semibold text-muted-foreground group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] font-semibold text-muted-foreground group-hover:text-sky-600 transition-colors">
                     Next project
                     <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-1" />
                   </span>
-                  <span className="text-sm md:text-base font-semibold text-foreground group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors line-clamp-1">
+                  <span className="text-sm md:text-base font-semibold text-foreground group-hover:text-sky-600 transition-colors line-clamp-1">
                     {nextProject.title}
                   </span>
                 </Link>

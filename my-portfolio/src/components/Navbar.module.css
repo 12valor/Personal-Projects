@@ -18,17 +18,6 @@
   transition: width 260ms cubic-bezier(.2,.8,.2,1);
 }
 
-:global(.dark) .notch {
-  --shell: #f4f4f0;
-  --ink: #151614;
-  --hover-fill: #dedfd9;
-  --cta-fill: #151614;
-  --cta-ink: #f4f4f2;
-  --cta-hover: #292b28;
-  --focus-ring: #154b91;
-  --rim: #0002;
-}
-
 .notch::before,
 .notch::after {
   position: absolute;
@@ -71,8 +60,7 @@
 
 .brand,
 .trigger,
-.links a,
-.links .theme {
+.links a {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -121,15 +109,9 @@
 
 .links a { padding-inline: 10px; }
 
-.links .theme {
-  justify-content: center;
-  width: 44px;
-}
-
 .brand:hover,
 .trigger:hover,
-.links a:hover,
-.links .theme:hover {
+.links a:hover {
   color: var(--ink);
   background: var(--hover-fill);
 }
@@ -140,6 +122,7 @@
 }
 
 .links .contact {
+  grid-column: 1 / -1;
   min-height: 38px;
   justify-content: center;
   gap: 4px;

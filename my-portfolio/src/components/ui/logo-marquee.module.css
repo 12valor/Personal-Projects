@@ -1,0 +1,42 @@
+.viewport {
+  overflow-x: auto;
+  padding: .25rem 0;
+}
+
+.track,
+.set {
+  display: flex;
+  width: max-content;
+}
+
+.set {
+  flex-shrink: 0;
+  gap: 1rem;
+  margin: 0;
+  padding: 0 1rem 0 0;
+  list-style: none;
+}
+
+.set[aria-hidden],
+.set > [data-copy] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewport:not(:focus-visible):not(:has(:focus-visible)) {
+    overflow: clip;
+    mask-image: linear-gradient(to right, transparent, black min(6vw, 3rem), black calc(100% - min(6vw, 3rem)), transparent);
+  }
+
+  .viewport:not(:focus-visible):not(:has(:focus-visible)) .track {
+    animation: scroll-logos var(--scroll-duration, 40s) linear infinite;
+  }
+
+  .viewport:not(:focus-visible):not(:has(:focus-visible)) :is(.set[aria-hidden], .set > [data-copy]) {
+    display: flex;
+  }
+}
+
+@keyframes scroll-logos {
+  to { transform: translateX(-50%); }
+}

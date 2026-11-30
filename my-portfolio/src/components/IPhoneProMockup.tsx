@@ -52,26 +52,26 @@ export default function IPhoneProMockup({
       {/* Left Side Physical Buttons: Action + Volume Up + Volume Down */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -left-[2px] top-[15%] h-[5.5%] w-[2.5px] rounded-l-[2px] bg-gradient-to-b from-[#9da1aa] via-[#c9cdd5] to-[#7c8089] dark:from-[#5d616b] dark:via-[#7a7f8a] dark:to-[#3f424a]"
+        className="pointer-events-none absolute -left-[2px] top-[15%] h-[5.5%] w-[2.5px] rounded-l-[2px] bg-gradient-to-b from-[#9da1aa] via-[#c9cdd5] to-[#7c8089]"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -left-[2px] top-[24%] h-[9%] w-[2.5px] rounded-l-[2px] bg-gradient-to-b from-[#9da1aa] via-[#c9cdd5] to-[#7c8089] dark:from-[#5d616b] dark:via-[#7a7f8a] dark:to-[#3f424a]"
+        className="pointer-events-none absolute -left-[2px] top-[24%] h-[9%] w-[2.5px] rounded-l-[2px] bg-gradient-to-b from-[#9da1aa] via-[#c9cdd5] to-[#7c8089]"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -left-[2px] top-[35%] h-[9%] w-[2.5px] rounded-l-[2px] bg-gradient-to-b from-[#9da1aa] via-[#c9cdd5] to-[#7c8089] dark:from-[#5d616b] dark:via-[#7a7f8a] dark:to-[#3f424a]"
+        className="pointer-events-none absolute -left-[2px] top-[35%] h-[9%] w-[2.5px] rounded-l-[2px] bg-gradient-to-b from-[#9da1aa] via-[#c9cdd5] to-[#7c8089]"
       />
 
       {/* Right Side Physical Button: Side / Power */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-[2px] top-[27%] h-[13%] w-[2.5px] rounded-r-[2px] bg-gradient-to-b from-[#9da1aa] via-[#c9cdd5] to-[#7c8089] dark:from-[#5d616b] dark:via-[#7a7f8a] dark:to-[#3f424a]"
+        className="pointer-events-none absolute -right-[2px] top-[27%] h-[13%] w-[2.5px] rounded-r-[2px] bg-gradient-to-b from-[#9da1aa] via-[#c9cdd5] to-[#7c8089]"
       />
 
       {/* Brushed Titanium Metallic Chassis */}
       <div
-        className="relative rounded-[20px] sm:rounded-[26px] md:rounded-[32px] p-[2px] sm:p-[2.5px] md:p-[3px] shadow-[0_20px_44px_-12px_rgba(0,0,0,0.42),0_6px_16px_-4px_rgba(0,0,0,0.22)] dark:shadow-[0_24px_56px_-10px_rgba(0,0,0,0.88),0_8px_20px_-4px_rgba(0,0,0,0.65)]"
+        className="relative rounded-[20px] sm:rounded-[26px] md:rounded-[32px] p-[2px] sm:p-[2.5px] md:p-[3px] shadow-[0_20px_44px_-12px_rgba(0,0,0,0.42),0_6px_16px_-4px_rgba(0,0,0,0.22)]"
         style={{
           background:
             "linear-gradient(145deg, #d7dae0 0%, #9fa3ac 24%, #e6e8ed 52%, #8e929b 78%, #c7cbd2 100%)",
@@ -111,7 +111,7 @@ export default function IPhoneProMockup({
       {/* Contact Shadow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none mx-auto -mt-[2px] h-[6px] sm:h-[8px] w-[82%] rounded-full bg-black/30 dark:bg-black/75 blur-[5px]"
+        className="pointer-events-none mx-auto -mt-[2px] h-[6px] sm:h-[8px] w-[82%] rounded-full bg-black/30 blur-[5px]"
       />
     </div>
   );

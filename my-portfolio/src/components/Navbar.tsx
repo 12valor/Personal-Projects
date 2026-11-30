@@ -4,7 +4,6 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
-import ThemeToggle from "./ThemeToggle";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 import styles from "./Navbar.module.css";
 
@@ -194,7 +193,6 @@ export default function Navbar() {
               {name}
             </Link>
           ))}
-          <ThemeToggle className={styles.theme} />
           <Link
             href={pathname === "/" ? "#contact" : "/#contact"}
             onClick={(event) => handleLink(event, "#contact")}

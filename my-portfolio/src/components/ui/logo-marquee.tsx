@@ -1,18 +1,17 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import styles from "./vertical-logo-scroller.module.css";
+import styles from "./logo-marquee.module.css";
 
-export type VerticalLogoItem = {
+export type LogoMarqueeItem = {
   id: string | number;
   name: string;
   src?: string;
   href?: string;
 };
 
-interface VerticalLogoScrollerProps {
-  logos: (string | VerticalLogoItem)[];
+interface LogoMarqueeProps {
+  logos: (string | LogoMarqueeItem)[];
   speed?: string;
-  direction?: "up" | "down";
   className?: string;
 }
 
@@ -20,21 +19,21 @@ type ScrollerStyle = CSSProperties & {
   "--scroll-duration": string;
 };
 
-export default function VerticalLogoScroller({
+export default function LogoMarquee({
   logos,
   speed = "40s",
-  direction = "up",
   className = "",
-}: VerticalLogoScrollerProps) {
+}: LogoMarqueeProps) {
   if (!logos.length) return null;
 
-  const normalizedLogos: VerticalLogoItem[] = logos.map((logo, index) =>
+  const normalizedLogos: LogoMarqueeItem[] = logos.map((logo, index) =>
     typeof logo === "string"
       ? { id: `${logo}-${index}`, name: logo }
       : logo,
   );
+  // Repeat complete sequences so the last logo always leads back to the first.
   const loopLogos = Array.from(
-    { length: Math.max(normalizedLogos.length, 6) },
+    { length: Math.ceil(6 / normalizedLogos.length) * normalizedLogos.length },
     (_, index) => ({
       logo: normalizedLogos[index % normalizedLogos.length],
       repeated: index >= normalizedLogos.length,
@@ -45,7 +44,7 @@ export default function VerticalLogoScroller({
 
   const renderSet = (duplicate = false) => (
     <ul
-      className={`${styles.set} ${duplicate ? styles.duplicate : ""}`.trim()}
+      className={styles.set}
       aria-hidden={duplicate || undefined}
     >
       {loopLogos.map(({ logo, repeated, loopIndex }) => {
@@ -55,8 +54,9 @@ export default function VerticalLogoScroller({
             src={logo.src}
             alt={hiddenCopy ? "" : `${logo.name} logo`}
             fill
-            sizes="(max-width: 640px) 28vw, 260px"
+            sizes="(max-width: 640px) 144px, 176px"
             className="object-contain p-4 sm:p-6"
+            loading="eager"
             draggable={false}
             unoptimized={logo.src.toLowerCase().endsWith(".svg")}
           />
@@ -70,7 +70,8 @@ export default function VerticalLogoScroller({
           <li
             key={`${logo.id}-${loopIndex}`}
             aria-hidden={hiddenCopy || undefined}
-            className="relative flex h-24 items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-card shadow-sm transition-[border-color,box-shadow] duration-200 hover:border-foreground/25 hover:shadow-md sm:h-28"
+            data-copy={hiddenCopy || undefined}
+            className="relative flex h-24 w-36 shrink-0 items-center justify-center sm:h-28 sm:w-44"
           >
             {logo.href ? (
               <a
@@ -93,13 +94,12 @@ export default function VerticalLogoScroller({
   );
 
   return (
-    <div className={`${styles.container} ${className}`.trim()}>
-      <div
-        className={`${styles.track} ${direction === "down" ? styles.reverse : ""}`.trim()}
-        style={trackStyle}
-      >
-        {renderSet()}
-        {renderSet(true)}
+    <div className={className}>
+      <div className={styles.viewport} tabIndex={0} role="group" aria-label="Client logos">
+        <div className={styles.track} style={trackStyle}>
+          {renderSet()}
+          {renderSet(true)}
+        </div>
       </div>
     </div>
   );

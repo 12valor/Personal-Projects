@@ -1,8 +1,8 @@
-.reveal[data-reveal="hidden"] {
+.reveal:not([data-project-motion])[data-reveal="hidden"] {
   opacity: 0;
   transform: translateY(35px) scale(.98);
 }
-.reveal[data-reveal="visible"] {
+.reveal:not([data-project-motion])[data-reveal="visible"] {
   opacity: 1;
   transform: translateY(0) scale(1);
   transition: opacity .8s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0s), transform .8s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0s);
@@ -12,4 +12,48 @@
 .reveal:focus-within { opacity: 1; transform: none; transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal[data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* Animate the card, not its grid slot, so the observer sees stable geometry. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal[data-project-motion] {
+    --project-shift: clamp(10px, 3vw, 42px);
+    --project-lift: clamp(8px, 2vw, 24px);
+    --project-ease: cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .reveal[data-project-motion="websites"] {
+    --project-x: calc(-1 * var(--project-shift));
+  }
+
+  .reveal[data-project-motion="websites"]:nth-child(even),
+  .reveal[data-project-motion="systems"] {
+    --project-x: var(--project-shift);
+  }
+
+  .reveal[data-project-motion="systems"] {
+    --project-y: calc(var(--project-lift) / 3);
+  }
+
+  .reveal[data-project-motion="hardware"] {
+    --project-y: var(--project-lift);
+  }
+
+  .reveal[data-project-motion]:not([data-project-motion="graphics"])[data-reveal="visible"]:not(:focus-within) > :first-child {
+    animation: project-glide 600ms var(--project-ease) var(--reveal-delay) backwards;
+  }
+
+  .reveal[data-project-motion="graphics"][data-reveal="visible"]:not(:focus-within) [data-project-artwork] {
+    animation: artwork-wipe 660ms var(--project-ease) var(--reveal-delay) backwards;
+  }
+
+  @keyframes project-glide {
+    from { translate: var(--project-x, 0) var(--project-y, 0); opacity: .48; }
+    to { translate: none; opacity: 1; }
+  }
+
+  @keyframes artwork-wipe {
+    from { clip-path: inset(0 45% 0 0); opacity: .55; }
+    to { clip-path: inset(0); opacity: 1; }
+  }
 }

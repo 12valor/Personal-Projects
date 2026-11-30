@@ -281,19 +281,19 @@ const WebsiteProjectCard = React.memo(function WebsiteProjectCard({
       role="button"
       tabIndex={0}
       aria-label={`View case study for ${project.title}`}
-      className="website-project-card group cursor-pointer flex flex-col bg-card transition-[border-color,box-shadow,transform] duration-300 ease-out rounded-xl sm:rounded-2xl overflow-hidden border border-border/80 dark:border-border/60 hover:border-foreground/25 dark:hover:border-white/25 h-full shadow-[0_2px_8px_rgba(0,0,0,0.03)] dark:shadow-[0_2px_10px_rgba(0,0,0,0.25)] hover:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.08),0_4px_12px_-2px_rgba(0,0,0,0.03)] dark:hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.6)] hover:-translate-y-1 motion-reduce:hover:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring [contain:layout_style] [content-visibility:auto] [contain-intrinsic-size:auto_420px]"
+      className="website-project-card group cursor-pointer flex flex-col bg-card transition-[border-color,box-shadow,transform] duration-300 ease-out rounded-xl sm:rounded-2xl overflow-hidden border border-border/80 hover:border-foreground/25 h-full shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.08),0_4px_12px_-2px_rgba(0,0,0,0.03)] hover:-translate-y-1 motion-reduce:hover:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring [contain:layout_style] [content-visibility:auto] [contain-intrinsic-size:auto_420px]"
     >
       {/* BROWSER FRAME HEADER */}
-      <div className="flex items-center justify-between px-3.5 sm:px-4 py-2.5 bg-muted/40 dark:bg-muted/30 border-b border-border/70 dark:border-border/50 text-[11px] text-muted-foreground select-none">
+      <div className="flex items-center justify-between px-3.5 sm:px-4 py-2.5 bg-muted/40 border-b border-border/70 text-[11px] text-muted-foreground select-none">
         {/* Subtle window controls */}
         <div className="flex items-center gap-1.5 w-10">
-          <span className="w-2.5 h-2.5 rounded-full bg-border dark:bg-white/20 group-hover:bg-[#FF5F56]/80 transition-colors duration-200" />
-          <span className="w-2.5 h-2.5 rounded-full bg-border dark:bg-white/20 group-hover:bg-[#FFBD2E]/80 transition-colors duration-200" />
-          <span className="w-2.5 h-2.5 rounded-full bg-border dark:bg-white/20 group-hover:bg-[#27C93F]/80 transition-colors duration-200" />
+          <span className="w-2.5 h-2.5 rounded-full bg-border group-hover:bg-[#FF5F56]/80 transition-colors duration-200" />
+          <span className="w-2.5 h-2.5 rounded-full bg-border group-hover:bg-[#FFBD2E]/80 transition-colors duration-200" />
+          <span className="w-2.5 h-2.5 rounded-full bg-border group-hover:bg-[#27C93F]/80 transition-colors duration-200" />
         </div>
 
         {/* Centered domain label pill */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-background/90 dark:bg-background/70 border border-border/60 dark:border-border/40 text-[11px] font-mono tracking-tight text-muted-foreground/90 max-w-[210px] sm:max-w-[260px] truncate shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-background/90 border border-border/60 text-[11px] font-mono tracking-tight text-muted-foreground/90 max-w-[210px] sm:max-w-[260px] truncate shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
           <Lock className="w-2.5 h-2.5 shrink-0 opacity-45" />
           <span className="truncate">{domainLabel}</span>
         </div>
@@ -303,7 +303,7 @@ const WebsiteProjectCard = React.memo(function WebsiteProjectCard({
       </div>
 
       {/* IMAGE / VIDEO PREVIEW AREA */}
-      <div className="website-project-preview relative aspect-[16/8.2] w-full overflow-hidden bg-muted/20 border-b border-border/70 dark:border-border/50">
+      <div className="website-project-preview relative aspect-[16/8.2] w-full overflow-hidden bg-muted/20 border-b border-border/70">
         {project.image_url ? (
           <ProjectImage
             src={project.image_url}
@@ -341,7 +341,7 @@ const WebsiteProjectCard = React.memo(function WebsiteProjectCard({
         <div className="flex flex-col gap-2.5">
           {/* CATEGORY & YEAR */}
           <div className="flex items-center justify-between text-[11px] font-mono tracking-wider text-muted-foreground/80">
-            <span className="uppercase font-medium text-foreground/75 dark:text-foreground/80">
+            <span className="uppercase font-medium text-foreground/75">
               {project.category}
             </span>
             {project.year && (
@@ -398,6 +398,7 @@ const WebsiteProjectCard = React.memo(function WebsiteProjectCard({
 
 // DetailedProjectList: renders immediately without hydration fade/blink
 interface DetailedProjectListProps {
+  projectMotion: "websites" | "systems";
   items: Project[];
   emptyLabel: string;
   canHover: boolean;
@@ -408,6 +409,7 @@ interface DetailedProjectListProps {
 const DetailedProjectList = React.memo(function DetailedProjectList({
   items,
   emptyLabel,
+  projectMotion,
   canHover,
   reducedMotion,
   onProjectClick,
@@ -426,6 +428,7 @@ const DetailedProjectList = React.memo(function DetailedProjectList({
         <ProjectCardReveal
           key={project.id}
           index={index}
+          projectMotion={projectMotion}
           staggerGroupSize={2}
           className="h-full flex flex-col"
         >
@@ -482,7 +485,7 @@ const VideoCard = React.memo(function VideoCard({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <div className="video-project-preview relative aspect-[9/16] bg-muted rounded-2xl overflow-hidden border border-border shadow-sm transition-[border-color,box-shadow] duration-300 hover:shadow-md hover:border-black/30 dark:hover:border-white/30">
+      <div className="video-project-preview relative aspect-[9/16] bg-muted rounded-2xl overflow-hidden border border-border shadow-sm transition-[border-color,box-shadow] duration-300 hover:shadow-md hover:border-black/30">
         <Image
           src={video.posterUrl}
           alt={video.title}
@@ -537,7 +540,7 @@ const VideoCard = React.memo(function VideoCard({
       </div>
 
       <div className="px-1">
-        <h3 className="font-bold text-base text-foreground group-hover:text-black dark:group-hover:text-white transition-colors line-clamp-1">
+        <h3 className="font-bold text-base text-foreground group-hover:text-black transition-colors line-clamp-1">
           {video.title}
         </h3>
         <p className="text-xs text-muted-foreground mt-0.5 font-medium line-clamp-1">
@@ -740,6 +743,7 @@ export default function WorkGrid({
             </ScrollReveal>
             <DetailedProjectList
               items={websiteProjects}
+              projectMotion="websites"
               emptyLabel="No website projects found."
               canHover={canHover}
               reducedMotion={reducedMotion}
@@ -757,6 +761,7 @@ export default function WorkGrid({
             </ScrollReveal>
             <DetailedProjectList
               items={systemProjects}
+              projectMotion="systems"
               emptyLabel="No system projects found."
               canHover={canHover}
               reducedMotion={reducedMotion}

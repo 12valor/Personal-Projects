@@ -111,24 +111,11 @@ export default function RootLayout({
   modal: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="no-scrollbar" suppressHydrationWarning>
+    <html lang="en" className="no-scrollbar">
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                const key = "portfolio-theme";
-                const saved = localStorage.getItem(key);
-                const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-                const shouldUseDark = saved ? saved === "dark" : prefersDark;
-                document.documentElement.classList.toggle("dark", shouldUseDark);
-              } catch (_) {}
-            `,
-          }}
         />
       </head>
       <body className={`${googleSansFlex.className} ${googleSansFlex.variable} ${poppins.variable} antialiased bg-background text-foreground`}>

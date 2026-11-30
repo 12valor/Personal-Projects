@@ -643,6 +643,7 @@ export default function GraphicDesignGallery({
             <ProjectCardReveal
               key={graphic.id}
               index={index}
+              projectMotion="graphics"
               staggerGroupSize={3}
               className="break-inside-avoid mb-6 md:mb-8"
             >
@@ -667,6 +668,7 @@ export default function GraphicDesignGallery({
                   }}
                 >
                   <Image
+                    data-project-artwork
                     src={optimizedSrc}
                     alt={graphic.title}
                     fill

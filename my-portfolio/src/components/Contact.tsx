@@ -134,7 +134,7 @@ export default function Contact() {
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.1 }}
-                    className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 dark:bg-emerald-500/20 dark:text-emerald-400 flex items-center justify-center"
+                    className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center"
                   >
                     <CheckCircle2 className="w-9 h-9" />
                   </motion.div>

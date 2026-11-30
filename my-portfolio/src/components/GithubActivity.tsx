@@ -7,10 +7,10 @@ import { DitherField } from "./ui/dither-field";
 
 function getIntensityClass(count: number) {
   if (count === 0) return "bg-muted/80 border-border/80";
-  if (count <= 3) return "bg-zinc-300 border-zinc-300 dark:bg-zinc-700 dark:border-zinc-700";
-  if (count <= 6) return "bg-zinc-400 border-zinc-400 dark:bg-zinc-500 dark:border-zinc-500";
-  if (count < 50) return "bg-zinc-600 border-zinc-600 dark:bg-zinc-300 dark:border-zinc-300";
-  return "bg-zinc-900 border-zinc-900 dark:bg-white dark:border-white";
+  if (count <= 3) return "bg-zinc-300 border-zinc-300";
+  if (count <= 6) return "bg-zinc-400 border-zinc-400";
+  if (count < 50) return "bg-zinc-600 border-zinc-600";
+  return "bg-zinc-900 border-zinc-900";
 }
 
 function GithubActivitySkeleton() {

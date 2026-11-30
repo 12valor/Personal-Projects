@@ -43,7 +43,7 @@ export default function MacBookMockup({
       aria-label={frameClickable ? frameAriaLabel : undefined}
     >
       {/* Upper Display Lid */}
-      <div className="relative mx-auto w-[84%] rounded-t-[14px] sm:rounded-t-[18px] md:rounded-t-[22px] p-[1.5px] sm:p-[2px] bg-gradient-to-b from-[#d8dbe2] via-[#a7acb6] to-[#747882] dark:from-[#5c606a] dark:via-[#393d45] dark:to-[#22242a] shadow-[0_18px_50px_-18px_rgba(0,0,0,0.28)] dark:shadow-[0_24px_64px_-16px_rgba(0,0,0,0.75)]">
+      <div className="relative mx-auto w-[84%] rounded-t-[14px] sm:rounded-t-[18px] md:rounded-t-[22px] p-[1.5px] sm:p-[2px] bg-gradient-to-b from-[#d8dbe2] via-[#a7acb6] to-[#747882] shadow-[0_18px_50px_-18px_rgba(0,0,0,0.28)]">
         {/* Glossy Black Bezel */}
         <div className="relative rounded-t-[12.5px] sm:rounded-t-[16px] md:rounded-t-[20px] bg-[#0a0a0d] pt-[3.2%] px-[2.3%] pb-[2.8%] ring-1 ring-inset ring-white/[0.07]">
           {/* Subtle Top Glass Specular Highlight */}
@@ -116,8 +116,8 @@ export default function MacBookMockup({
         </div>
 
         {/* Realistic Ground Contact & Ambient Shadow */}
-        <div className="pointer-events-none mx-auto -mt-[2px] h-[6px] sm:h-[9px] w-[90%] rounded-full bg-black/25 dark:bg-black/75 blur-[4px]" />
-        <div className="pointer-events-none mx-auto -mt-[6px] h-[14px] sm:h-[22px] w-[94%] rounded-full bg-black/[0.12] dark:bg-black/55 blur-xl" />
+        <div className="pointer-events-none mx-auto -mt-[2px] h-[6px] sm:h-[9px] w-[90%] rounded-full bg-black/25 blur-[4px]" />
+        <div className="pointer-events-none mx-auto -mt-[6px] h-[14px] sm:h-[22px] w-[94%] rounded-full bg-black/[0.12] blur-xl" />
       </div>
     </div>
   );

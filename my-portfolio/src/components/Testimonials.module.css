@@ -1,0 +1,49 @@
+.reviewRail {
+  margin-block-start: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82%, 20rem);
+  align-items: stretch;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding-block-end: .6rem;
+}
+
+.track > article {
+  min-inline-size: 0;
+  scroll-snap-align: start;
+}
+
+.track:focus-visible,
+.arrow:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: -2px;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 50%;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+}
+
+.arrow[aria-disabled="false"]:hover {
+  background: hsl(var(--muted));
+}
+
+.arrow[aria-disabled="true"] {
+  opacity: .4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track { scroll-behavior: smooth; }
+}

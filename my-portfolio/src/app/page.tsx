@@ -6,6 +6,7 @@ import Contact from "../components/Contact";
 import TechStack from "../components/TechStack";
 import GithubActivity from "../components/GithubActivity";
 import Clients from "../components/Clients";
+import Testimonials from "../components/Testimonials";
 import HardwareProjects from "../components/HardwareProjects";
 import { resolveGraphicDimensions, serializeProject } from "../lib/project-mappers";
 import {
@@ -154,7 +155,10 @@ export default async function Home() {
         initialGraphicDimensions={initialGraphicDimensions}
       />
       <HardwareProjects projects={serializedProjects} />
-      <Clients items={clients} />
+      <div id="client-feedback" className="border-y border-border bg-background">
+        <Clients items={clients} />
+        <Testimonials />
+      </div>
       <Contact />
     </main>
   );

@@ -274,11 +274,12 @@ export default function HardwareProjects({ projects }: HardwareProjectsProps) {
                     <ProjectCardReveal
                       key={project.id}
                       index={itemIdx}
+                      projectMotion="hardware"
                       staggerGroupSize={row.items.length}
                       className={`${colSpanClass} ${row.heightClass}`}
                     >
                       <div
-                        className="hardware-project-card group relative flex flex-col justify-end overflow-hidden rounded-2xl md:rounded-3xl border border-border/60 bg-muted/20 transition-[border-color,box-shadow] duration-500 hover:border-border hover:shadow-2xl hover:shadow-black/15 dark:hover:shadow-black/40 [contain:layout_style] w-full h-full"
+                        className="hardware-project-card group relative flex flex-col justify-end overflow-hidden rounded-2xl md:rounded-3xl border border-border/60 bg-muted/20 transition-[border-color,box-shadow] duration-500 hover:border-border hover:shadow-2xl hover:shadow-black/15 [contain:layout_style] w-full h-full"
                       >
                         {/* Background Project Photography */}
                         <div className="hardware-project-preview absolute inset-0 w-full h-full overflow-hidden">

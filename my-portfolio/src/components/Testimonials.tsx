@@ -1,127 +1,108 @@
 "use client";
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
 
-// Load Poppins Font (or ensure it's in your layout.tsx)
-const fontStyle = {
-  fontFamily: '"Poppins", sans-serif',
-};
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Card } from "./ui/card";
+import styles from "./Testimonials.module.css";
 
-const feedback = [
-  {
-    id: "01",
-    client: "Sherack Dojillo",
-    role: "Thesis Partner / TUPV",
-    insight: "Engineers robust backend logic for complex systems. Successfully integrated computer vision models into our parking monitoring thesis under tight deadlines.",
-    quote: "AG handled the logic that connected our AI model to the web interface."
-  },
-  {
-    id: "02",
-    client: "Adriano's Coffee",
-    role: "Management",
-    insight: "Translates physical brand atmosphere into high-fidelity digital assets. Understands that design is not just aesthetic, but a driver for foot traffic.",
-    quote: "The soft opening posters and social captions he wrote actually brought people in."
-  },
-  {
-    id: "03",
-    client: "RoastBloxx",
-    role: "YouTube Analytics",
-    insight: "Mastery of audience retention mechanics. Edits and scripts are structurally optimized for high engagement, resulting in consistent viewership growth.",
-    quote: "The pacing change he implemented directly correlated with a spike in retention."
-  },
-  {
-    id: "04",
-    client: "Technowatch",
-    role: "Student Org / TUPV",
-    insight: "Deploys production-ready web solutions. Moves beyond theoretical coursework to build functional, user-centric platforms for the student body.",
-    quote: "He didn't just design the site; he built a system we can actually maintain."
-  },
+
+// Adapted from Shadcnblocks Testimonial 9 for this portfolio.
+// https://www.shadcnblocks.com/block/testimonial9
+// Registry license: https://www.shadcnblocks.com/license
+const source = "https://8k-iot-solutions.vercel.app/#testimonials";
+
+const testimonials = [
+  { name: "T.J.", role: "Researcher", rating: 4, summary: "Their website worked across screen sizes and closely matched the prototype." },
+  { name: "A.M.", role: "Student", rating: 5, summary: "They were happy with the quality of the work and felt they could trust the team." },
+  { name: "I.D.", role: "Student", rating: 5, summary: "The team was easy to talk to and worked quickly." },
+  { name: "J.D.", role: "Researcher", rating: 4, summary: "The process was straightforward, with regular updates in the group chat." },
+  { name: "V.B.", role: "Researcher", rating: 5, summary: "Everything in their system worked, and they thanked the team." },
+  { name: "J.F.", role: "Researcher", rating: 3, summary: "The team accommodated their requests." },
 ];
 
 export default function Testimonials() {
-  const containerRef = useRef(null);
-  
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  });
+  const track = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ start: true, end: false });
 
-  // Parallax: Left column moves normally, Right column moves slightly slower/faster
-  const yColumn1 = useTransform(scrollYProgress, [0, 1], [0, -50]);
-  const yColumn2 = useTransform(scrollYProgress, [0, 1], [50, -50]);
+  useEffect(() => {
+    const row = track.current;
+    if (!row) return;
+    function update() {
+      if (!row) return;
+      const start = row.scrollLeft <= 1;
+      const end = row.scrollLeft >= row.scrollWidth - row.clientWidth - 1;
+      setEdges((current) => current.start === start && current.end === end ? current : { start, end });
+    }
+    const observer = new ResizeObserver(update);
+    observer.observe(row);
+    row.addEventListener("scroll", update, { passive: true });
+    return () => {
+      row.removeEventListener("scroll", update);
+      observer.disconnect();
+    };
+  }, []);
+
+  function move(direction: -1 | 1) {
+    const row = track.current;
+    if (!row || (direction < 0 ? edges.start : edges.end)) return;
+    const [first, second] = Array.from(row.children);
+    if (!second) return;
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    row.scrollBy({ left: direction * step });
+  }
+
 
   return (
-    <section 
-      ref={containerRef} 
-      className="py-32 bg-gray-50 border-t border-gray-200 overflow-hidden"
-      style={fontStyle}
-    >
-
-      <div className="max-w-6xl mx-auto px-6">
-        
-        {/* Header - Centered & Clean */}
-        <div className="text-center mb-20 max-w-2xl mx-auto">
-          <h2 className="text-xs font-semibold text-accent uppercase tracking-[0.2em] mb-4">
-            Feedback Loop
+    <section id="testimonials" aria-labelledby="testimonials-heading" className="scroll-mt-20 px-4 pb-16 pt-12 sm:px-6 sm:pb-24 md:pt-16">
+      <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Testimonials</p>
+          <h2 id="testimonials-heading" className="mt-3 text-balance text-4xl font-medium leading-none tracking-tighter sm:text-5xl md:text-6xl">
+            What 8K IoT clients say
           </h2>
-          <p className="text-3xl md:text-4xl font-light text-gray-900 leading-tight">
-            Observations on technical execution <br className="hidden md:block" />
-            and creative direction.
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            English summaries of feedback published by{" "}
+            <a href={source} className="font-medium text-foreground underline underline-offset-4">
+              8K IoT Solutions
+            </a>.
           </p>
         </div>
 
-        {/* Floating Cards Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-          
-          {/* COLUMN 1 */}
-          <motion.div style={{ y: yColumn1 }} className="flex flex-col gap-8">
-            {feedback.slice(0, 2).map((item) => (
-              <Card key={item.id} item={item} />
-            ))}
-          </motion.div>
-
-          {/* COLUMN 2 (Offset for Parallax) */}
-          <motion.div style={{ y: yColumn2 }} className="flex flex-col gap-8 md:mt-12">
-            {feedback.slice(2, 4).map((item) => (
-              <Card key={item.id} item={item} />
-            ))}
-          </motion.div>
-
+        <div className={styles.reviewRail}>
+          <div className="mb-3 flex justify-end gap-2">
+            <button type="button" aria-label="Previous reviews" aria-controls="testimonial-track" aria-disabled={edges.start} onClick={() => move(-1)} className={styles.arrow}>
+              <ChevronLeft size={17} aria-hidden="true" />
+            </button>
+            <button type="button" aria-label="Next reviews" aria-controls="testimonial-track" aria-disabled={edges.end} onClick={() => move(1)} className={styles.arrow}>
+              <ChevronRight size={17} aria-hidden="true" />
+            </button>
+          </div>
+          <div id="testimonial-track" ref={track} tabIndex={0} role="group" aria-label="Scroll through client reviews" className={`${styles.track} no-scrollbar`}>
+          {testimonials.map(({ name, role, rating, summary }) => (
+            <article key={name} aria-label={`Feedback from ${name}`}>
+              <Card className="flex h-full flex-col rounded-2xl border-border bg-card p-5 shadow-none sm:p-6">
+                <div className="flex gap-0.5">
+                  <span className="sr-only">{rating} out of 5 stars</span>
+                  {Array.from({ length: 5 }, (_, index) => (
+                    <Star key={index} aria-hidden="true" className={index < rating ? "size-3.5 fill-foreground text-foreground" : "size-3.5 text-muted-foreground"} />
+                  ))}
+                </div>
+                <p className="mb-5 mt-4 text-base leading-relaxed text-foreground">{summary}</p>
+                <footer className="mt-auto flex items-center gap-3">
+                  <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-xs font-semibold text-foreground">
+                    {name.replaceAll(".", "")}
+                  </span>
+                  <div className="text-sm">
+                    <p className="font-medium text-foreground">{name}</p>
+                    <p className="text-muted-foreground">{role}</p>
+                  </div>
+                </footer>
+              </Card>
+            </article>
+          ))}
+          </div>
         </div>
       </div>
     </section>
-  );
-}
-
-// Individual Card Component
-function Card({ item }: { item: typeof feedback[0] }) {
-  return (
-    <motion.div
-      whileHover={{ y: -5, boxShadow: "0 20px 40px -10px rgba(0,0,0,0.1)" }}
-      className="bg-white p-8 md:p-10 rounded-2xl shadow-[0_10px_30px_-15px_rgba(0,0,0,0.05)] border border-gray-100 transition-all duration-300"
-    >
-      {/* ID Badge */}
-      <div className="flex justify-between items-start mb-6">
-        <div className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center text-xs font-semibold text-gray-400">
-          {item.id}
-        </div>
-        <div className="text-right">
-          <h3 className="text-sm font-semibold text-gray-900">{item.client}</h3>
-          <p className="text-xs text-gray-400">{item.role}</p>
-        </div>
-      </div>
-
-      {/* Main Insight */}
-      <p className="text-lg text-gray-700 leading-relaxed font-normal mb-8">
-        &ldquo;{item.insight}&rdquo;
-      </p>
-
-      {/* Footer / Quote */}
-      <div className="pt-6 border-t border-gray-50">
-        <p className="text-xs text-gray-400 italic">
-          &ldquo;{item.quote}&rdquo;
-        </p>
-      </div>
-    </motion.div>
   );
 }

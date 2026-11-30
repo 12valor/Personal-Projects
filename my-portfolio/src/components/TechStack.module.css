@@ -33,28 +33,11 @@
   border-radius: clamp(14px, 1.6vw, 20px);
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 6px 16px rgb(24 17 44 / 13%);
-}
-
-:global(.dark) .slot {
-  --surface: #c6aff1;
-}
-
-:global(.dark) .slot:nth-child(3n + 2) {
-  --surface: #acd5f2;
-}
-
-:global(.dark) .slot:nth-child(3n + 3) {
-  --surface: #edc66c;
 }
 
 .card.backgroundTools {
   --surface: #bfe8d0;
   --ink: #18392a;
-}
-
-:global(.dark) .card.backgroundTools {
-  --surface: #a6d1b8;
 }
 
 .tools {

@@ -1,0 +1,111 @@
+.hero {
+  --hero-edge: clamp(1rem, 3vw, 4rem);
+  --headline-top: clamp(4.5rem, 12svh, 8rem);
+  --hero-type: clamp(1.75rem, 13.6vw, 8rem);
+  --line-space: 0.3rem;
+  --portrait-top: calc(var(--headline-top) + 2 * var(--hero-type) + 1rem);
+  position: relative;
+  isolation: isolate;
+  min-block-size: max(32rem, 90vh);
+  min-block-size: max(32rem, 90svh);
+  overflow: clip;
+  border-block-end: 1px solid hsl(var(--border));
+  background: hsl(var(--background));
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.glow {
+  position: absolute;
+  inset: -10% auto auto 20%;
+  inline-size: min(60vw, 70rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: hsl(var(--muted-foreground) / 0.04);
+  filter: blur(64px);
+  pointer-events: none;
+}
+
+.topLine,
+.bottomLine,
+.outline {
+  position: absolute;
+  inset-inline-start: var(--hero-edge);
+  margin: 0;
+  color: hsl(var(--foreground));
+  font-size: var(--hero-type);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.topLine {
+  inset-block-start: var(--headline-top);
+  opacity: 0.9;
+}
+
+.bottomLine,
+.outline {
+  inset-block-start: calc(var(--headline-top) + var(--hero-type) + var(--line-space));
+}
+
+.outline {
+  display: none;
+}
+
+.portrait {
+  position: absolute;
+  z-index: 1;
+  inset: var(--portrait-top) 0 0;
+  inline-size: min(92%, 34rem);
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    --hero-edge: max(clamp(1rem, 3vw, 4rem), calc((100% - 112rem) / 2));
+    --hero-type: clamp(5rem, min(13vw, 22svh), 15rem);
+    min-block-size: max(35rem, 100svh);
+  }
+
+  .bottomLine,
+  .outline {
+    inset-block: auto clamp(4rem, 14svh, 10rem);
+    inset-inline: auto var(--hero-edge);
+  }
+
+  .outline {
+    display: block;
+    z-index: 2;
+    color: transparent;
+    -webkit-text-stroke: clamp(1px, 0.12vw, 2px) white;
+  }
+
+  .portrait {
+    inset-block-start: 8%;
+    inline-size: min(52%, 52rem);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 560px) {
+  .hero {
+    --hero-type: clamp(2.25rem, 8.2vw, 6rem);
+    --headline-top: max(4.5rem, calc(53% - var(--hero-type)));
+    min-block-size: max(17.5rem, 100svh);
+  }
+
+  .bottomLine {
+    inset-block: calc(var(--headline-top) + var(--hero-type) + var(--line-space)) auto;
+    inset-inline: var(--hero-edge) auto;
+  }
+
+  .outline {
+    display: none;
+  }
+
+  .portrait {
+    inset: 3.5rem 0 0 auto;
+    inline-size: 44%;
+  }
+}

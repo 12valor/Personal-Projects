@@ -1,0 +1,83 @@
+.deck {
+  --card-gap: 12px;
+  --slide-distance: clamp(9px, 7vw - 23px, 96px);
+  isolation: isolate;
+}
+
+.slot {
+  --surface: #ddcaff;
+  --ink: #302047;
+}
+
+.slot:nth-child(3n + 2) {
+  --surface: #c1e7ff;
+  --ink: #15354e;
+}
+
+.slot:nth-child(3n + 3) {
+  --surface: #ffda77;
+  --ink: #462e12;
+}
+
+.slot + .slot {
+  margin-block-start: var(--card-gap);
+}
+
+.card {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  align-items: start;
+  padding: clamp(16px, 2.4vw, 28px);
+  border: 1px solid rgb(39 27 50 / 8%);
+  border-radius: clamp(14px, 1.6vw, 20px);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 6px 16px rgb(24 17 44 / 13%);
+}
+
+:global(.dark) .slot {
+  --surface: #c6aff1;
+}
+
+:global(.dark) .slot:nth-child(3n + 2) {
+  --surface: #acd5f2;
+}
+
+:global(.dark) .slot:nth-child(3n + 3) {
+  --surface: #edc66c;
+}
+
+@media (min-width: 768px) {
+  .card {
+    grid-template-columns: 172px minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .card h3 {
+    padding-block-start: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .slot {
+      view-timeline: --tech-slot block;
+    }
+
+    .card {
+      animation: slide-into-stack auto cubic-bezier(0.2, 0.65, 0.35, 1) both;
+      animation-timeline: --tech-slot;
+      animation-range: entry 0% entry 90%;
+    }
+
+    .slot + .slot {
+      --stack-lift: calc(-1 * (var(--card-gap) + clamp(6px, 1vw, 12px)));
+    }
+
+    @keyframes slide-into-stack {
+      from { transform: translate(var(--slide-distance), var(--stack-lift, 0px)); }
+      to { transform: translate(0, 0); }
+    }
+  }
+}

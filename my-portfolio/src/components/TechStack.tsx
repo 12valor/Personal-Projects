@@ -28,11 +28,11 @@ export default function TechStack({ items }: { items: TechStackItem[] }) {
         <div className={styles.deck}>
           {Object.entries(groupedItems).map(([kind, group]) => (
             <div key={kind} className={styles.slot}>
-              <article className={styles.card}>
+              <article className={kind === "Background Tools" ? `${styles.card} ${styles.backgroundTools}` : styles.card}>
                 <h3 className="text-xs font-bold uppercase tracking-[0.16em] [overflow-wrap:anywhere]">{kind}</h3>
-                <ul className="grid min-w-0 grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-3 lg:grid-cols-4">
+                <ul className={styles.tools}>
                   {group.map((item) => (
-                    <li key={item.id} className="flex min-h-10 min-w-0 items-center gap-2 sm:gap-3">
+                    <li key={item.id} className="flex min-h-10 min-w-0 items-center gap-2.5 sm:gap-3.5">
                       <span className="relative size-7 shrink-0 sm:size-9">
                         <Image src={item.logo_url} alt="" fill className="object-contain p-1" sizes="(max-width: 639px) 28px, 36px" />
                       </span>

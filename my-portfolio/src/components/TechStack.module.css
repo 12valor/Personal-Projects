@@ -26,7 +26,7 @@
 .card {
   position: relative;
   display: grid;
-  gap: 14px;
+  gap: 18px;
   align-items: start;
   padding: clamp(16px, 2.4vw, 28px);
   border: 1px solid rgb(39 27 50 / 8%);
@@ -48,10 +48,31 @@
   --surface: #edc66c;
 }
 
+.card.backgroundTools {
+  --surface: #bfe8d0;
+  --ink: #18392a;
+}
+
+:global(.dark) .card.backgroundTools {
+  --surface: #a6d1b8;
+}
+
+.tools {
+  display: grid;
+  min-inline-size: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+  column-gap: clamp(14px, 2vw, 28px);
+  row-gap: clamp(12px, 1.25vw, 16px);
+}
+
 @media (min-width: 768px) {
   .card {
     grid-template-columns: 172px minmax(0, 1fr);
-    gap: 24px;
+    gap: 32px;
+  }
+
+  .tools {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
   }
 
   .card h3 {

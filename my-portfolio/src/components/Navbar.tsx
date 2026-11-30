@@ -1,311 +1,208 @@
 "use client";
 
-import { ArrowUpRight, Menu } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import ThemeToggle from "./ThemeToggle";
 import { useSmoothScroll } from "./SmoothScrollProvider";
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/src/components/ui/sheet";
-import { cn } from "@/lib/utils";
+import styles from "./Navbar.module.css";
 
 const navLinks = [
-  { name: "About", href: "#about", id: "about" },
-  { name: "Projects", href: "#work", id: "work" },
-  { name: "Graphics", href: "#graphic-designs", id: "graphic-designs" },
-  { name: "Hardware", href: "#hardware", id: "hardware" },
+  { name: "About", href: "#about" },
+  { name: "Projects", href: "#work" },
+  { name: "Graphics", href: "#graphic-designs" },
+  { name: "Hardware", href: "#hardware" },
+  { name: "Contact", href: "#contact" },
 ] as const;
 
-const trackedSectionIds = [
-  "about",
-  "work",
-  "graphic-designs",
-  "hardware",
-  "contact",
-] as const;
+type Disclosure = "closed" | "peek" | "pinned";
+
+function NavClock() {
+  const [now, setNow] = useState<Date | null>(null);
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      clearTimeout(timer);
+      const current = new Date();
+      setNow(current);
+      timer = setTimeout(tick, 60_000 - (current.getTime() % 60_000));
+    };
+    timer = setTimeout(tick, 0);
+    window.addEventListener("focus", tick);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("focus", tick);
+    };
+  }, []);
+
+  return (
+    <time dateTime={now?.toISOString()}>
+      {now ? now.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) : "–:––"}
+    </time>
+  );
+}
 
 export default function Navbar() {
   const pathname = usePathname();
   const lenis = useSmoothScroll();
-  const reducedMotion = useReducedMotion();
-  const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
+  const [disclosure, setDisclosure] = useState<Disclosure>("closed");
+  const root = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const links = useRef<HTMLDivElement>(null);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const linksId = useId();
+  const open = disclosure !== "closed";
 
   useEffect(() => {
     if (pathname?.startsWith("/admin")) return;
 
     let rafId = 0;
-
-    const updateNavState = () => {
+    const updateActiveSection = () => {
       rafId = 0;
-      const scrollY = window.scrollY;
-      setIsScrolled(scrollY > 24);
-
       if (pathname !== "/") {
         setActiveSection(pathname?.startsWith("/work") ? "work" : null);
         return;
       }
-
-      if (scrollY < 160) {
+      if (window.scrollY < 160) {
         setActiveSection(null);
         return;
       }
 
-      // Pick the deepest section whose top has passed the upper-third viewport trigger.
-      // Works reliably even for nested sections like #graphic-designs inside #work.
+      // Check nested sections after their parents so Graphics can become active.
       const triggerLine = window.innerHeight * 0.34;
       let current: string | null = null;
-
-      for (const id of trackedSectionIds) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        if (el.getBoundingClientRect().top <= triggerLine) {
-          current = id;
-        }
+      for (const { href } of navLinks) {
+        const id = href.slice(1);
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= triggerLine) current = id;
       }
-
       setActiveSection(current);
     };
-
     const onScrollOrResize = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(updateNavState);
-      }
+      if (!rafId) rafId = requestAnimationFrame(updateActiveSection);
     };
-
-    updateNavState();
+    updateActiveSection();
     window.addEventListener("scroll", onScrollOrResize, { passive: true });
     window.addEventListener("resize", onScrollOrResize, { passive: true });
-
     return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScrollOrResize);
       window.removeEventListener("resize", onScrollOrResize);
     };
   }, [pathname]);
 
+  useEffect(() => {
+    function dismissOutside(event: PointerEvent) {
+      if (root.current && event.target instanceof Node && !root.current.contains(event.target)) {
+        if (hoverTimer.current !== null) clearTimeout(hoverTimer.current);
+        setDisclosure("closed");
+      }
+    }
+    function dismissWithEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape" || !open) return;
+      if (hoverTimer.current !== null) clearTimeout(hoverTimer.current);
+      if (links.current?.contains(document.activeElement)) toggle.current?.focus({ preventScroll: true });
+      setDisclosure("closed");
+    }
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("keydown", dismissWithEscape);
+    return () => {
+      if (hoverTimer.current !== null) clearTimeout(hoverTimer.current);
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("keydown", dismissWithEscape);
+    };
+  }, [open, pathname]);
+
   if (pathname?.startsWith("/admin")) return null;
 
-  const handleAnchorClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string,
-    sectionId?: string,
-  ) => {
-    if (pathname === "/" && href.startsWith("#")) {
-      if (sectionId) setActiveSection(sectionId);
+  function clearHoverTimer() {
+    if (hoverTimer.current !== null) clearTimeout(hoverTimer.current);
+  }
+
+  function close() {
+    clearHoverTimer();
+    setDisclosure("closed");
+  }
+
+  function handleLink(event: MouseEvent<HTMLAnchorElement>, href: string) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (links.current?.contains(document.activeElement)) toggle.current?.focus({ preventScroll: true });
+    close();
+
+    if (pathname !== "/") return;
+    if (href === "/") {
+      event.preventDefault();
+      setActiveSection(null);
+      if (lenis) lenis.scrollTo(0);
+      else window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    } else {
+      setActiveSection(href.slice(1));
       if (lenis) {
-        e.preventDefault();
+        event.preventDefault();
         lenis.scrollTo(href, { offset: 0 });
       }
     }
-  };
-
-  const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (pathname === "/") {
-      e.preventDefault();
-      setActiveSection(null);
-      if (lenis) {
-        lenis.scrollTo(0);
-      } else {
-        window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
-      }
-    }
-  };
-
-  const dockSurfaceClass = cn(
-    "border backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300",
-    isScrolled
-      ? "border-border/90 bg-background/90 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.14),0_2px_6px_-2px_rgba(0,0,0,0.06)] dark:border-white/12 dark:bg-card/90 dark:shadow-[0_14px_36px_-10px_rgba(0,0,0,0.7)]"
-      : "border-border/70 bg-background/72 shadow-[0_4px_18px_-8px_rgba(0,0,0,0.08)] dark:border-white/10 dark:bg-card/70 dark:shadow-[0_8px_24px_-10px_rgba(0,0,0,0.5)]",
-  );
+  }
 
   return (
     <nav
+      ref={root}
       aria-label="Primary navigation"
-      className="fixed inset-x-0 top-4 md:top-5 z-50 pointer-events-none px-4"
+      className={styles.notch}
+      data-open={open}
+      onPointerEnter={(event) => {
+        clearHoverTimer();
+        if (event.pointerType === "mouse" && matchMedia("(any-hover: hover)").matches && !open) {
+          hoverTimer.current = setTimeout(() => setDisclosure("peek"), 110);
+        }
+      }}
+      onPointerLeave={() => {
+        clearHoverTimer();
+        if (disclosure === "peek" && !links.current?.contains(document.activeElement)) {
+          hoverTimer.current = setTimeout(() => setDisclosure("closed"), 140);
+        }
+      }}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
+      }}
     >
-      {/* Desktop Refined Floating Pill */}
-      <div className="mx-auto hidden md:flex justify-center">
-        <div
-          className={cn(
-            "pointer-events-auto inline-flex items-center gap-1 rounded-full p-1.5",
-            dockSurfaceClass,
-          )}
+      <div className={styles.surface}>
+        <Link href="/" onClick={(event) => handleLink(event, "/")} className={styles.brand}>
+          <span className="sr-only">Back to top. Local time: </span>
+          <NavClock />
+        </Link>
+        <button
+          ref={toggle}
+          type="button"
+          className={styles.trigger}
+          aria-label="Toggle portfolio navigation"
+          aria-controls={linksId}
+          aria-expanded={open}
+          onClick={() => {
+            clearHoverTimer();
+            setDisclosure(disclosure === "pinned" ? "closed" : "pinned");
+          }}
         >
-          {/* Compact Monogram / Home Anchor */}
-          <Link
-            href="/"
-            onClick={handleHomeClick}
-            aria-label="Back to top"
-            className="inline-flex h-8 items-center justify-center rounded-full px-3 text-[13px] font-semibold tracking-tight text-foreground transition-colors hover:bg-muted/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            AG
-          </Link>
-
-          <span
-            aria-hidden="true"
-            className="mx-0.5 h-4 w-px bg-border/80 dark:bg-white/10"
-          />
-
-          {/* Section Links with Sliding Active Pill */}
-          <div className="flex items-center gap-0.5">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
-                <Link
-                  key={link.id}
-                  href={pathname === "/" ? link.href : `/${link.href}`}
-                  onClick={(e) => handleAnchorClick(e, link.href, link.id)}
-                  aria-current={isActive ? "location" : undefined}
-                  className={cn(
-                    "relative inline-flex h-8 items-center rounded-full px-3.5 text-[13px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                    isActive
-                      ? "text-foreground"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="navbar-active-pill"
-                      transition={
-                        reducedMotion
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 420, damping: 34 }
-                      }
-                      aria-hidden="true"
-                      className="absolute inset-0 -z-10 rounded-full bg-muted dark:bg-white/[0.09]"
-                    />
-                  )}
-                  <span>{link.name}</span>
-                </Link>
-              );
-            })}
-          </div>
-
-          <span
-            aria-hidden="true"
-            className="mx-0.5 h-4 w-px bg-border/80 dark:bg-white/10"
-          />
-
-          {/* Compact Single-Icon Theme Toggle */}
-          <ThemeToggle />
-
-          {/* High-Contrast Primary Contact Pill CTA */}
+          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
+        <div id={linksId} ref={links} className={styles.links} hidden={!open}>
+          {navLinks.slice(0, -1).map(({ name, href }) => (
+            <Link key={href} href={pathname === "/" ? href : `/${href}`} onClick={(event) => handleLink(event, href)} aria-current={activeSection === href.slice(1) ? "location" : undefined}>
+              {name}
+            </Link>
+          ))}
+          <ThemeToggle className={styles.theme} />
           <Link
             href={pathname === "/" ? "#contact" : "/#contact"}
-            onClick={(e) => handleAnchorClick(e, "#contact", "contact")}
+            onClick={(event) => handleLink(event, "#contact")}
             aria-current={activeSection === "contact" ? "location" : undefined}
-            className={cn(
-              "ml-0.5 inline-flex h-8 items-center gap-1 rounded-full bg-foreground px-4 text-[13px] font-medium text-background transition-all duration-200 hover:bg-foreground/90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transform-none",
-              activeSection === "contact" && "ring-2 ring-foreground/25 ring-offset-2 ring-offset-background",
-            )}
+            className={styles.contact}
           >
-            <span>Contact</span>
-            <ArrowUpRight className="size-3.5 opacity-80" aria-hidden="true" />
+            Contact <ArrowUpRight aria-hidden="true" />
           </Link>
-        </div>
-      </div>
-
-      {/* Mobile Unified Compact Floating Pill */}
-      <div className="mx-auto flex max-w-md items-center justify-center md:hidden">
-        <div
-          className={cn(
-            "pointer-events-auto flex w-full items-center justify-between rounded-full px-2 py-1.5",
-            dockSurfaceClass,
-          )}
-        >
-          <Link
-            href="/"
-            onClick={handleHomeClick}
-            aria-label="Back to top"
-            className="inline-flex h-8 items-center justify-center rounded-full px-3 text-sm font-semibold tracking-tight text-foreground transition-colors hover:bg-muted/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            AG
-          </Link>
-
-          <div className="flex items-center gap-1">
-            <ThemeToggle />
-
-            <Sheet>
-              <SheetTrigger asChild>
-                <button
-                  type="button"
-                  aria-label="Open navigation menu"
-                  className="inline-flex size-8 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <Menu className="size-4" aria-hidden="true" />
-                </button>
-              </SheetTrigger>
-
-              <SheetContent
-                side="left"
-                className="pointer-events-auto flex w-full max-w-sm flex-col border-r border-border bg-background p-6"
-              >
-                <SheetHeader className="text-left">
-                  <SheetTitle className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                    Navigate
-                  </SheetTitle>
-                </SheetHeader>
-
-                <div className="flex flex-1 flex-col justify-center gap-1">
-                  {navLinks.map((link, index) => {
-                    const isActive = activeSection === link.id;
-                    return (
-                      <SheetClose key={link.id} asChild>
-                        <Link
-                          href={pathname === "/" ? link.href : `/${link.href}`}
-                          onClick={(e) => handleAnchorClick(e, link.href, link.id)}
-                          aria-current={isActive ? "location" : undefined}
-                          className={cn(
-                            "group flex items-baseline justify-between border-b border-border/70 py-4 text-3xl font-medium tracking-tight transition-colors",
-                            isActive
-                              ? "text-foreground"
-                              : "text-muted-foreground hover:text-foreground",
-                          )}
-                        >
-                          <span className="inline-flex items-center gap-3">
-                            {isActive && (
-                              <span
-                                aria-hidden="true"
-                                className="size-1.5 rounded-full bg-foreground"
-                              />
-                            )}
-                            {link.name}
-                          </span>
-                          <span className="font-mono text-xs text-muted-foreground">
-                            0{index + 1}
-                          </span>
-                        </Link>
-                      </SheetClose>
-                    );
-                  })}
-                </div>
-
-                <div className="flex items-center justify-between gap-3 border-t border-border/70 pt-5">
-                  <SheetClose asChild>
-                    <Link
-                      href={pathname === "/" ? "#contact" : "/#contact"}
-                      onClick={(e) => handleAnchorClick(e, "#contact", "contact")}
-                      className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
-                    >
-                      <span>Contact</span>
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </Link>
-                  </SheetClose>
-
-                  <ThemeToggle className="size-11 border border-border bg-muted/40" />
-                </div>
-              </SheetContent>
-            </Sheet>
-          </div>
         </div>
       </div>
     </nav>

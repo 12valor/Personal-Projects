@@ -3,6 +3,8 @@
 }
 
 .track {
+  /* Keep absolutely positioned screen-reader labels inside the scrollport. */
+  position: relative;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: min(82%, 20rem);
